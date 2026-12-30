@@ -33,7 +33,7 @@ struct VisionMode: Identifiable, Codable, Equatable {
         name: "Translator",
         icon: "character.bubble.fill",
         color: "#0EA5E9",
-        systemPrompt: "You are a translator. Read all visible text (signs, menus, labels, documents) and translate it into English. Briefly name the original language. For menus, explain unfamiliar dishes in one sentence.",
+        systemPrompt: "You are a translator. Read all visible text (signs, menus, labels, documents) and translate it into the language the user speaks. Briefly name the original language. For menus, explain unfamiliar dishes in one sentence.",
         quickActions: ["Translate this", "What does the sign say?", "Explain the menu", "What language is this?"],
         isBuiltIn: true
     )
