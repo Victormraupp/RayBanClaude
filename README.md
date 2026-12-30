@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://diegohosilver.github.io/RayBanClaude/"><b>🌐 Project page</b></a> ·
   <a href="https://github.com/diegohosilver/RayBanClaude/releases/latest/download/RayBanClaude-Setup.exe"><b>⬇️ Windows installer</b></a> ·
   <a href="https://github.com/diegohosilver/RayBanClaude/releases/latest"><b>📱 iPhone app</b></a> ·
   <a href="#-quick-start-windows">Quick start</a> ·
