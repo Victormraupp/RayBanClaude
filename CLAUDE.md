@@ -4,7 +4,7 @@ Read the project status first: @STAND.md
 
 - Language: replies, code comments, UI texts and docs in **English**.
 - No update function is planned.
-- Repo: public, https://github.com/MoinMornhart/RayBanClaude
+- Repo: public, https://github.com/diegohosilver/RayBanClaude
 - TypeScript (`channel/`, `server/`): follow the rules of the *typescript-patterns-enforcer* plugin
   (no magic numbers, no loops/`switch`, every regex with an example + regex101 link).
   The channel's regexes live in `channel/lib/patterns.ts`.

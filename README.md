@@ -11,16 +11,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MoinMornhart/RayBanClaude/actions/workflows/ios-build.yml"><img src="https://github.com/MoinMornhart/RayBanClaude/actions/workflows/ios-build.yml/badge.svg" alt="Build iOS app"></a>
-  <a href="https://github.com/MoinMornhart/RayBanClaude/actions/workflows/server-tests.yml"><img src="https://github.com/MoinMornhart/RayBanClaude/actions/workflows/server-tests.yml/badge.svg" alt="Test server"></a>
+  <a href="https://github.com/diegohosilver/RayBanClaude/actions/workflows/ios-build.yml"><img src="https://github.com/diegohosilver/RayBanClaude/actions/workflows/ios-build.yml/badge.svg" alt="Build iOS app"></a>
+  <a href="https://github.com/diegohosilver/RayBanClaude/actions/workflows/server-tests.yml"><img src="https://github.com/diegohosilver/RayBanClaude/actions/workflows/server-tests.yml/badge.svg" alt="Test server"></a>
   <img src="https://img.shields.io/badge/Windows-supported-0078D4" alt="Windows">
   <img src="https://img.shields.io/badge/License-MIT-6b7280" alt="MIT">
 </p>
 
 <p align="center">
-  <a href="https://moinmornhart.github.io/RayBanClaude/"><b>🌐 Project page</b></a> ·
-  <a href="https://github.com/MoinMornhart/RayBanClaude/releases/latest/download/RayBanClaude-Setup.exe"><b>⬇️ Windows installer</b></a> ·
-  <a href="https://github.com/MoinMornhart/RayBanClaude/releases/latest"><b>📱 iPhone app</b></a> ·
+  <a href="https://github.com/diegohosilver/RayBanClaude/releases/latest/download/RayBanClaude-Setup.exe"><b>⬇️ Windows installer</b></a> ·
+  <a href="https://github.com/diegohosilver/RayBanClaude/releases/latest"><b>📱 iPhone app</b></a> ·
   <a href="#-quick-start-windows">Quick start</a> ·
   <a href="#-on-the-go-with-your-claude-subscription">On the go</a> ·
   <a href="docs/IPHONE-OHNE-MAC.md">iPhone app without a Mac</a> ·
@@ -83,7 +82,7 @@ button briefly** – Claude tells you what you see *(experimental and off by def
 | 🔐 **Approvals on the phone** | If Claude wants to use a tool, the app asks – "Yes" is enough |
 | 🎯 **11 expert modes** | Translator, surroundings (visual impairment), vehicles, heating, plumbing, electrician (VDE), occupational safety (DGUV) … |
 | 🔳 **QR pairing** | Scan the QR code in the dashboard – done |
-| 🌐 **English** | English interface; the speech recognition language is selectable (German is still supported) |
+| 🌐 **Languages** | English interface; selectable speech recognition language, including Spanish and German |
 
 ## 🔀 Three ways to Claude – the app chooses on its own
 
@@ -106,7 +105,7 @@ At home the app tries Wi-Fi first, on the go it automatically uses Tailscale –
 
 ## 🚀 Quick start (Windows)
 
-1. **[Download RayBanClaude-Setup.exe](https://github.com/MoinMornhart/RayBanClaude/releases/latest/download/RayBanClaude-Setup.exe)** and double-click → *Next* → done.
+1. **[Download RayBanClaude-Setup.exe](https://github.com/diegohosilver/RayBanClaude/releases/latest/download/RayBanClaude-Setup.exe)** and double-click → *Next* → done.
    The installer sets up Bun and Claude Code (official installers), opens the firewall only for your home Wi-Fi
    and Tailscale, links the Claude desktop app and puts **"RayBan Claude"** on your desktop.
    <sub>Windows may warn "Windows protected your PC" – the file is (not yet) signed with a paid certificate:
@@ -117,7 +116,7 @@ At home the app tries Wi-Fi first, on the go it automatically uses Tailscale –
 4. **Scan the QR code** and off you go: *"Hey Claude, what do you see?"*
 5. *Optional for on the go:* [set up Tailscale](#-on-the-go-with-your-claude-subscription) – then it works over mobile data too.
 
-Without the installer: [download the ZIP](https://github.com/MoinMornhart/RayBanClaude/archive/refs/heads/main.zip), double-click `setup.cmd` and
+Without the installer: [download the ZIP](https://github.com/diegohosilver/RayBanClaude/archive/refs/heads/main.zip), double-click `setup.cmd` and
 `start.cmd`. macOS/Linux: `./setup.sh` and `./start.sh`. The setup prompts accept `y` (or `j`) for yes; to start a fresh
 conversation instead of resuming the last one, use `start.cmd -Neu` (`./start.sh --neu` on macOS/Linux).
 
@@ -144,7 +143,7 @@ and `start.cmd` running (tip: *Windows Settings → System → Power → Sleep: 
 
 Say *"Hey Claude, remember …"* – or Claude notes down on its own what is important long-term (names, preferences,
 appointments). Next conversation Claude still knows it, whether via the PC or directly. In addition, **Claude Code
-continues the last glasses conversation** (new conversation: Start menu → *RayBan Claude → New conversation*).
+continues the last glasses conversation** (new conversation: `start.cmd -Neu`, or with the installer: Start menu → *RayBan Claude → New conversation*).
 
 - **View and delete:** *Settings → Memory* (swipe left) or *"Forget the thing about …"*.
 - **Where is it stored?** The memory list belongs to the iPhone (encrypted). The PC keeps a copy and the
@@ -155,7 +154,7 @@ continues the last glasses conversation** (new conversation: Start menu → *Ray
 ## 🔗 Linked to your Claude app
 
 A third-party app may not read or write your chats on claude.ai – Anthropic offers no interface for that. The route via
-**the Claude desktop app on your PC** does work, though: the installer registers the "glasses" tool there
+**the Claude desktop app on your PC** does work, though: the setup registers the "glasses" tool there
 (restart the Claude app once afterwards). In your regular Claude chats you can then say:
 
 | You say in the Claude app | What happens |
@@ -308,8 +307,8 @@ More: [ARCHITECTURE.md](ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 📄 License
 
-MIT – see [LICENSE](LICENSE). Fork of [mrdulasolutions/visionclaude](https://github.com/mrdulasolutions/visionclaude),
-original code © 2026 MR Dula Solutions. Use of the Meta Wearables Device Access Toolkit is subject to the
+MIT – see [LICENSE](LICENSE). Maintained by [@diegohosilver](https://github.com/diegohosilver). Based on RayBan Claude by MoinMornhart,
+itself a fork of [mrdulasolutions/visionclaude](https://github.com/mrdulasolutions/visionclaude) (original code © 2026 MR Dula Solutions). Use of the Meta Wearables Device Access Toolkit is subject to the
 [Meta Wearables Developer Terms](https://wearables.developer.meta.com/terms).
 
 <sub>Unofficial project – not affiliated with Meta Platforms, Ray-Ban/EssilorLuxottica or Anthropic.

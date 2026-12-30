@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping out! Bugs and ideas are welcome as an [Issue](https://github.com/MoinMornhart/RayBanClaude/issues).
+Thanks for helping out! Bugs and ideas are welcome as an [Issue](https://github.com/diegohosilver/RayBanClaude/issues).
 
 ## Development environment
 
