@@ -88,8 +88,6 @@ final class SessionViewModel: ObservableObject {
     private let followUpTimeout: TimeInterval = 8
     /// After the double tap, wait this long for the question (as after "Hey Claude")
     private let gestureListenTimeout: TimeInterval = 7
-    /// Question for the capture button – `VisionIntent` recognizes from it that a photo is needed
-    static let gesturePhotoQuestion = "What do you see?"
 
     init(config: ClaudeConfig = ClaudeConfig.load()) {
         self.config = config
@@ -314,10 +312,11 @@ final class SessionViewModel: ObservableObject {
             return await self.takePhoto()
         }
         phoneActions.onTimerFired = { [weak self] timer in
+            guard let self else { return }
             UINotificationFeedbackGenerator().notificationOccurred(.warning)
-            let text = timer.isAlarm ? "Alarm: \(timer.label)." : "Your timer \(timer.label) has finished."
-            self?.transcript.append(TranscriptMessage(role: .system, text: "⏱ \(text)"))
-            self?.speak(text, audioPath: nil)
+            let text = SpokenText.timerFinished(label: timer.label, isAlarm: timer.isAlarm, self.config.speechLanguage)
+            self.transcript.append(TranscriptMessage(role: .system, text: "⏱ \(text)"))
+            self.speak(text, audioPath: nil)
         }
     }
 
@@ -546,7 +545,7 @@ final class SessionViewModel: ObservableObject {
         case .photo:
             speechManager.stopSpeaking()
             rayBanManager.prepareCapture() // Wake the camera before the question goes out
-            Task { await sendText(Self.gesturePhotoQuestion) }
+            Task { await sendText(SpokenText.photoQuestion(config.speechLanguage)) }
         case .cancel:
             speechManager.stopSpeaking()
             speechManager.stopListening()
@@ -865,7 +864,7 @@ final class SessionViewModel: ObservableObject {
         pendingPermission = request
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
         // Hands-free: read the question aloud, then answer with "yes"/"no"
-        let question = "Claude wants to run \(request.toolName). \(request.description). Allow?"
+        let question = SpokenText.permissionQuestion(tool: request.toolName, description: request.description, config.speechLanguage)
         speak(question, audioPath: nil)
     }
 
@@ -879,8 +878,11 @@ final class SessionViewModel: ObservableObject {
         }
     }
 
-    private static let yesWords = ["ja", "jawohl", "jo", "erlauben", "erlaube", "okay", "ok", "klar", "mach", "yes", "gerne", "anrufen", "senden", "los", "yeah", "yep", "sure", "allow", "approve", "go", "call", "send", "please", "sí", "si", "dale", "claro", "listo", "permitir", "permito", "aprobar", "llamar", "enviar", "manda", "mandá", "vale", "adelante", "bueno"]
-    private static let noWords = ["nein", "nö", "ne", "nicht", "ablehnen", "lehne", "stopp", "stop", "no", "abbrechen", "nope", "deny", "reject", "cancel", "never", "nop", "nunca", "cancelar", "cancela", "cancelá", "rechazar", "rechaza", "detente", "basta"]
+    private static let yesWords = ["ja", "jawohl", "jo", "erlauben", "erlaube", "okay", "ok", "klar", "mach", "yes", "gerne", "anrufen", "senden", "los", "yeah", "yep", "sure", "allow", "approve", "go", "call", "send", "please", "sí", "si", "dale", "claro", "listo", "permitir", "permito", "aprobar", "llamar", "enviar", "manda", "mandá", "vale", "adelante", "bueno", "sim", "permita", "autorizo", "autorizar", "aceito", "confirmo", "confirmar"]
+    /// “Pode” (“go ahead”) also starts ordinary questions (“Você pode me dizer …”) – so it only counts in very short answers
+    private static let shortYesWord = "pode"
+    private static let shortAnswerWords = 3
+    private static let noWords = ["nein", "nö", "ne", "nicht", "ablehnen", "lehne", "stopp", "stop", "no", "abbrechen", "nope", "deny", "reject", "cancel", "never", "nop", "nunca", "cancelar", "cancela", "cancelá", "rechazar", "rechaza", "detente", "basta", "não", "nao", "negar", "nego", "recusar", "recuso", "pare", "cancele"]
 
     /// Read "yes"/"no" from a spoken answer (nil = unclear)
     static func interpretYesNo(_ text: String) -> Bool? {
@@ -889,6 +891,7 @@ final class SessionViewModel: ObservableObject {
             .filter { !$0.isEmpty }
         let saysNo = words.contains { noWords.contains($0) }
         let saysYes = words.contains { yesWords.contains($0) }
+            || (words.count <= shortAnswerWords && words.contains(shortYesWord))
         if saysNo { return false } // when in doubt, deny
         return saysYes ? true : nil
     }
