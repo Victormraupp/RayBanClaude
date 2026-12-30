@@ -52,7 +52,7 @@ New in 2.1.0 (from the branches of 20.10., merged into `main` on 24.10.):
 - Sideloadly: sign in with the Apple ID (= email address); a team ID is not needed.
 
 ## Philip's requirements
-- Repo **public** (github.com/MoinMornhart/RayBanClaude), MIT license.
+- Repo **public** (github.com/diegohosilver/RayBanClaude), MIT license.
 - **No update function** planned.
 - Everything in English (replies, comments, app interface, docs).
 

@@ -11,14 +11,18 @@ and no paid developer account**: the app is built for free in the cloud
 | Apple ID (no developer program needed) | free |
 | Limitation | The app has to be re-signed every **7 days** (Sideloadly can do this automatically) |
 
-## 1. Download the IPA
+## 1. Get the IPA
 
-- **Simple:** On the [Releases page](https://github.com/MoinMornhart/RayBanClaude/releases/latest)
+- **Simple:** On the [Releases page](https://github.com/diegohosilver/RayBanClaude/releases/latest)
   download the file `RayBanClaude.ipa`. For verification, `RayBanClaude.ipa.sha256` sits next to it –
   on Windows compare with: `Get-FileHash RayBanClaude.ipa -Algorithm SHA256`
-- **Latest state:** [Actions → "Build iOS app"](https://github.com/MoinMornhart/RayBanClaude/actions/workflows/ios-build.yml)
-  → open the latest green run → at the bottom under *Artifacts* download `RayBanClaude-ipa` and unzip it
-  (you have to be signed in to GitHub for this).
+
+Or build it yourself:
+
+1. [Fork the repository](https://github.com/diegohosilver/RayBanClaude/fork).
+2. In your fork, open the **Actions** tab, enable workflows, then choose **Build iOS app → Run workflow**.
+3. Open the green run and download `RayBanClaude-ipa` under *Artifacts* at the bottom, then unzip it.
+   Artifacts are kept for 30 days; run the workflow again if yours has expired.
 
 ## 2. Set up Sideloadly (Windows)
 
@@ -49,7 +53,7 @@ Alternatively just repeat step 3; settings and pairing are kept.
 
 ## 5. Pair with the PC
 
-1. Start **"RayBan Claude"** on the PC (desktop icon from the [Windows installer](https://github.com/MoinMornhart/RayBanClaude/releases/latest/download/RayBanClaude-Setup.exe) or `start.cmd`) → the dashboard opens.
+1. Start **"RayBan Claude"** on the PC (`start.cmd`, or the desktop icon if you used the Windows installer) → the dashboard opens.
 2. With the iPhone on the same Wi-Fi, point the regular **Camera app** at the QR code.
 3. "Open in RayBan Claude" → confirm **Pair**. Done.
 

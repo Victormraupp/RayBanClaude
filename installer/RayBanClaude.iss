@@ -12,7 +12,7 @@
 #ifndef AppVersion
   #define AppVersion "2.1.0"
 #endif
-#define RepoUrl "https://github.com/MoinMornhart/RayBanClaude"
+#define RepoUrl "https://github.com/diegohosilver/RayBanClaude"
 
 [Setup]
 AppId={{6C1F3B52-8E47-4C0A-9B6D-2F7E91A4C3D8}
