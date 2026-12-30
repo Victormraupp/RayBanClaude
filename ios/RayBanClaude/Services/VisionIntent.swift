@@ -10,6 +10,7 @@ enum VisionIntent {
     private static let visualWords: Set<String> = [
         "sieh", "siehst", "seht", "lies", "liest", "bild", "bilder", "qr", "look", "see", "read",
         "mira", "mirá", "mire", "mirame", "miren", "lee", "leé", "lea", "imagen", "imágenes",
+        "leia", "lê", "imagem", "imagens", "placa", "placas", "tela",
     ]
 
     /// Word prefixes that almost always imply an image (“schau” also matches “schaust”, “describ” matches “describe”)
@@ -21,6 +22,7 @@ enum VisionIntent {
         "describe", "identif", "recogni", "camera", "snap", "label", "menu", "packag", "screen",
         "cámara", "camara", "etiquet", "letrero", "cartel", "menú", "pantalla", "envase", "código", "codigo",
         "identific", "reconoc", "descrip", "descríb",
+        "câmera", "descrev", "rótulo", "rotulo", "cardápio", "cardapio", "embalagem", "reconhec",
     ]
 
     /// Deictic phrases (“das hier”, “vor mir”, “this one”) – together with a question word, a request for an image
@@ -30,6 +32,9 @@ enum VisionIntent {
         "this one", "this thing", "in front of me", "in my hand", "what i see", "what i'm looking at",
         "esto de acá", "esto de aca", "esto de aquí", "esto de aqui", "lo que veo", "delante de mí", "delante de mi",
         "frente a mí", "frente a mi", "en mi mano", "esto que tengo",
+        "isso aqui", "isto aqui", "esse aqui", "essa aqui", "este aqui", "esta aqui", "na minha frente", "na minha mão",
+        "o que eu vejo", "que eu estou vendo", "que estou vendo", "que você vê", "que você está vendo", "que você tá vendo",
+        "olha isso", "olha só isso", "olhe isso", "veja isso", "vê isso", "está escrito", "tá escrito", "consegue ler", "pode ler",
     ]
 
     /// Short questions that make no sense without an image
@@ -42,6 +47,10 @@ enum VisionIntent {
         "qué es esto", "que es esto", "qué es eso", "que es eso", "qué son estos", "que son estos", "quién es este",
         "quien es este", "cuánto cuesta esto", "cuanto cuesta esto", "de qué color", "de que color", "qué modelo",
         "que modelo", "es real esto", "esto es real", "se puede comer esto", "qué tipo de", "que tipo de",
+        "que é isso", "que é isto", "que é aquilo", "que são esses", "que são essas", "quem é esse", "quem é essa",
+        "quanto custa isso", "quanto custa esse", "quanto custa essa", "qual a cor", "qual é a cor", "que cor é",
+        "qual modelo", "qual o modelo", "qual é o modelo", "que marca é", "qual a marca", "qual é a marca",
+        "isso é original", "isso é verdadeiro", "posso comer isso", "dá para comer isso", "dá pra comer isso",
     ]
 
     static func needsImage(_ text: String) -> Bool {
